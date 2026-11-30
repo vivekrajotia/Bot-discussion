@@ -9,7 +9,7 @@
 <style>
 /* VOICE work pitch, confident and plain
    IDEA a grower's season board: rows of plants, a robot moving through them
-   PICTURE the robot in a polyhouse row; the sense-decide-act-learn loop
+   PICTURE the robot in a polyhouse row; the measured plant; the sense-decide-act-learn loop
    COLOUR white ground, deep leaf green bands, tomato red accent, sun yellow highlight
    TYPE Archivo display + Inter text
    LAYOUT one slide per screen, 16:9 on laptop, stacked on phone */
@@ -23,15 +23,15 @@ html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:17px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Archivo,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
 h1{font-size:clamp(36px,5.4vw,68px);font-weight:800}
-h2{font-size:clamp(28px,3.4vw,46px);font-weight:800;max-width:22ch}
+h2{font-size:clamp(28px,3.4vw,46px);font-weight:800;max-width:24ch}
 h3{font-size:20px;font-weight:700}
 p{margin:0}
-.slide{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,2.6vw,32px);padding-block:clamp(40px,6vh,72px);padding-left:max(6vw,16px,env(safe-area-inset-left,0px));padding-right:max(6vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);position:relative;scroll-snap-align:start}
+.slide{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,2.4vw,30px);padding-block:clamp(40px,6vh,72px);padding-left:max(6vw,16px,env(safe-area-inset-left,0px));padding-right:max(6vw,16px,env(safe-area-inset-right,0px));border-bottom:1px solid var(--line);position:relative;scroll-snap-align:start}
 .slide.green{background:var(--leafd);color:#eef6f0;border:0}
 .slide.green .lead{color:#cfe3d6}
 .num{position:absolute;right:max(6vw,16px);bottom:22px;font-size:13px;color:var(--mute)}
 .green .num{color:#9fc2ab}
-.lead{font-size:clamp(17px,1.5vw,21px);color:var(--mute);max-width:62ch}
+.lead{font-size:clamp(17px,1.5vw,21px);color:var(--mute);max-width:64ch}
 .grid{display:grid;gap:clamp(14px,2vw,24px)}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -55,67 +55,81 @@ ul.ticks li::before{content:"";position:absolute;left:0;top:.45em;width:14px;hei
 .phase dl{margin:6px 0 0;display:grid;gap:6px}
 .phase dt{font-size:13px;color:var(--mute)}
 .phase dd{margin:0 0 4px;font-weight:600}
-.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;counter-reset:s}
+.phase ul{margin:0;padding-left:18px;color:var(--mute);font-size:15px;display:grid;gap:4px}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .steps div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:15px}
 .steps b{display:block;font-family:Archivo,sans-serif;font-size:17px;margin-bottom:4px}
 .note{font-size:13px;color:var(--mute)}
 .green .note{color:#9fc2ab}
+.cmp{display:grid;gap:0;border-top:1px solid var(--line)}
+.cmp>div{display:grid;grid-template-columns:minmax(9em,1fr) minmax(0,1.4fr) 28px minmax(0,1.6fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.cmp .h{font-size:13px;color:var(--mute);padding:8px 0}
+.cmp b{font-family:Archivo,sans-serif}
+.cmp .old{color:var(--mute)}
+.cmp .arr{color:var(--tom);font-weight:800;text-align:center}
+.cmp .new{font-weight:600;color:var(--leaf)}
+.measure{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.measure div{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--leaf);border-radius:10px;padding:10px 14px;font-size:15px}
+.measure b{display:block;font-family:Archivo,sans-serif;font-size:16px}
+.measure span{color:var(--mute)}
+.measure div.p3{border-left-color:var(--tom)}
 .nav{position:fixed;right:max(16px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:8px;z-index:5}
 .nav a{width:10px;height:10px;border-radius:50%;background:var(--line);display:block}
 .nav a.on{background:var(--tom)}
 html{scroll-snap-type:y proximity;scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:600px){.g2,.g3,.g4,.steps{grid-template-columns:minmax(0,1fr)}.slide{min-height:auto}.nav{display:none}html{scroll-snap-type:none}}
+@media(max-width:900px){.g4{grid-template-columns:repeat(2,minmax(0,1fr))}.split{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.measure{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3,.g4,.steps,.measure{grid-template-columns:minmax(0,1fr)}.slide{min-height:auto}.nav{display:none}html{scroll-snap-type:none}
+.cmp>div{grid-template-columns:minmax(0,1fr);gap:2px}.cmp .h{display:none}.cmp .arr{display:none}.cmp .old::before{content:"Today: "}.cmp .new::before{content:"With the robot: "}}
 @media print{.slide{min-height:auto;height:100vh;page-break-after:always;border:0}.nav{display:none}}
 </style>
 </head>
 <body>
 <nav class="nav" id="nav" aria-label="Slides"></nav>
 
-<!-- 1 -->
+<!-- Title -->
 <section class="slide green" id="s1">
   <div class="split">
     <div style="display:grid;gap:22px">
       <span class="tag" style="background:#1f5f3a;color:#f2d27a">Proposal for discussion</span>
-      <h1>One robot that sees every plant, every day, and works through the night.</h1>
+      <h1>One robot that checks every plant, works through the night, and never skips a row.</h1>
       <p class="lead">An autonomous crop-work robot and a farm AI trained by your own agronomists, so your polyhouse is run plant by plant instead of row by row.</p>
     </div>
     <div class="fig" id="hero"></div>
   </div>
-  <span class="num">1 / 10</span>
+  <span class="num"></span>
 </section>
 
-<!-- 2 -->
+<!-- Problem -->
 <section class="slide" id="s2">
   <h2>Polyhouses are limited by what people can see and reach</h2>
   <p class="lead">The crop sends signals every day. Today nobody can collect them for every plant, so problems are found late and work quality depends on who is on shift.</p>
   <div class="grid g4">
-    <div class="card"><div class="big">2,500–4,000</div><h3>crop-work hours per hectare a year</h3><p>De-leafing, pruning, scouting and harvest. Headcount sets the ceiling, not the crop.</p></div>
+    <div class="card"><div class="big">4,500–7,400</div><h3>crop-work hours per hectare a year</h3><p>De-leafing, pruning, clipping, scouting and harvest, done by hand. Headcount sets the ceiling, not the crop.</p></div>
     <div class="card"><div class="big red">5–15 days</div><h3>before disease is spotted</h3><p>Scouts sample a few rows. By the time symptoms show from the path, the problem has spread.</p></div>
-    <div class="card"><div class="big">2–7 weeks</div><h3>to look at every plant once</h3><p>One trained scout checks 1,500–4,000 plants a day; a hectare holds about 25,000.</p></div>
+    <div class="card"><div class="big">1–3 weeks</div><h3>to look at every plant once</h3><p>One trained scout checks 1,500–4,000 plants a day; a hectare holds about 25,000.</p></div>
     <div class="card"><div class="big">38–45 °C</div><h3>midday working heat</h3><p>Shift limits, heat stress and spray re-entry times cap how often anyone can check the crop.</p></div>
   </div>
   <p class="note">Typical industry estimates for high-wire tomato and capsicum; replaced by your own records in the pilot's first week.</p>
-  <span class="num">2 / 10</span>
+  <span class="num"></span>
 </section>
 
-<!-- 3 -->
+<!-- Solution -->
 <section class="slide" id="s3">
   <h2>Our answer: a robot, a sensor network and a farm brain</h2>
   <div class="grid g3">
-    <div class="card"><span class="tag">The robot</span><h3>Eyes and hands in every row</h3><p>Drives itself through the farm on all-terrain wheels, photographs every plant, measures leaf temperature, stem thickness and growth, and does the hands-on work with swappable tools.</p></div>
-    <div class="card"><span class="tag">The sensors</span><h3>The climate around each plant</h3><p>Small fixed sensors in every bay track temperature, humidity, light, CO₂ and the growing medium, around the clock.</p></div>
+    <div class="card"><span class="tag">The robot</span><h3>Eyes, then hands, in every row</h3><p>Drives itself through the farm on all-terrain wheels and records every plant. Arms and work tools are added once the AI has learned your crop.</p></div>
+    <div class="card"><span class="tag">The sensors</span><h3>The climate around each plant</h3><p>Small fixed sensors track temperature, humidity and light in every bay, plus the growing medium and CO₂ at reference points, around the clock.</p></div>
     <div class="card"><span class="tag">The Farm Brain</span><h3>Your agronomists' know-how, at scale</h3><p>Keeps a living record of every plant, applies your team's rules and experience, spots trouble early and tells the robot and your staff what to do next.</p></div>
   </div>
-  <ul class="ticks" style="max-width:70ch">
-    <li>One robot covers the whole farm. More robots are optional and only make visits more frequent.</li>
-    <li>No rails or construction: it runs on sand, gravel, soil, ground sheet and concrete as your farm is today.</li>
+  <ul class="ticks" style="max-width:72ch">
+    <li>One robot serves the whole farm, visiting every plant at least every 3 days on up to a hectare. Bigger farms get a longer round, or a second robot to shorten it.</li>
+    <li>No rails or structural work: it runs on sand, gravel, soil, ground sheet and concrete as your farm is today. Setup is a charging dock, row markers and ramps over hoses.</li>
   </ul>
-  <span class="num">3 / 10</span>
+  <span class="num"></span>
 </section>
 
-<!-- 4 -->
+<!-- Robot -->
 <section class="slide" id="s4">
   <div class="split">
     <div class="fig" id="robot"></div>
@@ -123,25 +137,48 @@ html{scroll-snap-type:y proximity;scroll-behavior:smooth}
       <h2>Meet the robot</h2>
       <p class="lead">Built for heat, humidity, dust and disinfectant. It docks and charges itself.</p>
       <ul class="ticks">
-        <li><b>Camera mast</b> images the full plant wall, from roots to growing head.</li>
-        <li><b>Two arms with a tool changer</b> to harvest, prune and de-leaf, clip-measure leaves and stems, take close-ups, spot-spray, help pollination and take leaf samples for lab tests.</li>
-        <li><b>Self-cleaning tools</b> sterilised between plants, so the robot never carries disease from one plant to the next.</li>
-        <li><b>Four electric wheels</b> with wide tyres, plus legs that steady it when it works high up.</li>
+        <li><b>From day one:</b> camera mast imaging the whole plant from the slab up to 3.2 m, thermal and colour-band cameras, climate sensors, four electric wheels and steadying legs.</li>
+        <li><b>Added in Phase 3:</b> two arms with an automatic tool changer to harvest, prune and de-leaf, clip-measure leaves and stems, spot-spray, help pollination and take leaf samples for lab tests.</li>
+        <li><b>Tool hygiene:</b> every blade is heat-sterilised before the next plant, to a protocol proven in the pilot before any cutting goes live.</li>
       </ul>
     </div>
   </div>
-  <span class="num">4 / 10</span>
+  <span class="num"></span>
 </section>
 
-<!-- 5 -->
+<!-- Measures -->
 <section class="slide" id="s5">
+  <div class="split" style="align-items:start">
+    <div style="display:grid;gap:18px">
+      <h2>What it measures on every plant</h2>
+      <p class="lead">Each visit adds a page to the plant's own record. Over a season that becomes the most detailed picture of your crop you have ever had.</p>
+      <div class="measure">
+        <div><b>Growth and height</b><span>How far the growing head advances each week</span></div>
+        <div><b>Leaf size and area</b><span>Leaf count, size and change over time</span></div>
+        <div><b>Chlorophyll index</b><span>From colour-band imaging, calibrated against your agronomist's meter</span></div>
+        <div><b>Leaf temperature</b><span>Thermal camera shows water stress early</span></div>
+        <div><b>Stem thickness</b><span>Measured from images near the growing head</span></div>
+        <div><b>Flowers and fruit</b><span>Truss and fruit count, ripeness stage</span></div>
+        <div><b>Disease and pest signs</b><span>Spots, mottling, curling, mildew, insects</span></div>
+        <div><b>Climate at the plant</b><span>Temperature, humidity and light per bay, plus a height profile from the robot's daily stop</span></div>
+        <div><b>Root zone</b><span>Moisture, feed strength and temperature in the slab; drain volume and pH from the irrigation line</span></div>
+        <div class="p3"><b>Contact readings (Phase 3)</b><span>Leaf-clip chlorophyll, leaf temperature and stem calliper by arm</span></div>
+      </div>
+    </div>
+    <div class="fig" id="plant"></div>
+  </div>
+  <span class="num"></span>
+</section>
+
+<!-- Loop -->
+<section class="slide" id="s6">
   <h2>How it works: a loop that gets smarter every day</h2>
   <div class="fig" id="loop"></div>
-  <span class="num">5 / 10</span>
+  <span class="num"></span>
 </section>
 
-<!-- 6 -->
-<section class="slide" id="s6">
+<!-- Event -->
+<section class="slide" id="s7">
   <h2>Event-driven: the farm reacts in hours, not weeks</h2>
   <p class="lead">Example: the robot sees leaf mottling on one tomato plant at 2 a.m.</p>
   <div class="fig" id="event"></div>
@@ -150,83 +187,125 @@ html{scroll-snap-type:y proximity;scroll-behavior:smooth}
     <div class="card"><h3>Safe by design</h3><p>The system only flags symptoms. A disease is named only after a lab test, and treatment decisions stay with your agronomists.</p></div>
     <div class="card"><h3>No one has to be awake</h3><p>Alerts reach the right person on their phone with photos, location and the suggested action, ready in the morning.</p></div>
   </div>
-  <span class="num">6 / 10</span>
+  <span class="num"></span>
 </section>
 
-<!-- 7 -->
-<section class="slide" id="s7">
+<!-- Agronomist AI -->
+<section class="slide" id="s8">
   <div class="split">
     <div style="display:grid;gap:18px">
-      <h2>An AI trained by your agronomists, owned by you</h2>
+      <h2>An AI trained by your agronomists, and yours to keep</h2>
       <p class="lead">Generic plant AI does not know your varieties, your climate or your way of farming. Ours learns it from your team.</p>
       <ul class="ticks">
         <li>Agronomists label photos and write their rules in plain terms: ideal humidity per growth stage, when to de-leaf, when to act on pests.</li>
         <li>Each recommendation is approved or rejected, and every decision teaches the system.</li>
         <li>Ask the farm questions in your language: “Which bays are falling behind on growth this week?”</li>
-        <li>Your farm data and your trained models belong to you.</li>
+        <li>Your data and labels are yours, exportable any time. The model trained on them is licensed to you and runs on your own hardware.</li>
       </ul>
     </div>
     <div class="fig" id="ladder"></div>
   </div>
-  <span class="num">7 / 10</span>
+  <span class="num"></span>
 </section>
 
-<!-- 8 -->
-<section class="slide" id="s8">
+<!-- Efficiency -->
+<section class="slide" id="s9">
+  <h2>How the AI makes the whole farm more efficient</h2>
+  <p class="lead">The robot does the walking and the measuring. The AI turns it into short, ranked to-do lists, so people spend their time where it changes the crop.</p>
+  <div class="cmp">
+    <div class="h"><span></span><span>Today</span><span></span><span>With the robot and Farm Brain</span></div>
+    <div><b>Scouting</b><span class="old">A few rows sampled by hand each week</span><span class="arr">→</span><span class="new">Every plant imaged on a regular cycle, day and night</span></div>
+    <div><b>Disease</b><span class="old">Seen once it is visible from the path</span><span class="arr">→</span><span class="new">Target: flagged 3–10 days earlier, with photos and location</span></div>
+    <div><b>Agronomist time</b><span class="old">Hours walking rows to find problems</span><span class="arr">→</span><span class="new">Minutes reviewing only the plants the AI flagged</span></div>
+    <div><b>Decisions</b><span class="old">Based on a sample and experience</span><span class="arr">→</span><span class="new">Based on every plant's growth, health and climate, with evidence</span></div>
+    <div><b>Spraying</b><span class="old">Whole bays treated to be safe</span><span class="arr">→</span><span class="new">Spot treatment where it is needed; nobody walks the rows with a spray lance</span></div>
+    <div><b>Working hours</b><span class="old">Limited by shifts, heat and re-entry times</span><span class="arr">→</span><span class="new">Measuring runs round the clock; people do the skilled work</span></div>
+  </div>
+  <span class="num"></span>
+</section>
+
+<!-- Plant care -->
+<section class="slide" id="s10">
+  <div class="split">
+    <div style="display:grid;gap:18px">
+      <h2>Gentle on the plant, every cut</h2>
+      <p class="lead">A robot that wounds or infects the crop is worse than no robot. Plant safety is built into how it harvests and cuts leaves.</p>
+      <ul class="ticks">
+        <li><b>Looks before it touches:</b> 3D cameras find the stem, the leaf joint and the fruit stalk, and the arm plans a path that avoids them.</li>
+        <li><b>Soft, force-limited grip:</b> the gripper senses how hard it holds and stops if the plant resists.</li>
+        <li><b>Clean cuts close to the stem:</b> leaves snapped or cut flush, with no long stubs left for fungus.</li>
+        <li><b>Sterile tools:</b> each blade is cleaned and heat-sterilised before the next plant.</li>
+        <li><b>Right time of day:</b> cutting only once leaves are dry, never in damp night air.</li>
+        <li><b>Checked afterwards:</b> the robot photographs its own work, and anything doubtful goes to a person.</li>
+      </ul>
+    </div>
+    <div style="display:grid;gap:14px">
+      <div class="card"><div class="big">&lt; 2%</div><h3>stem or truss damage target when de-leafing</h3></div>
+      <div class="card"><div class="big">&lt; 5%</div><h3>fruit damage target when harvesting</h3></div>
+      <div class="card"><div class="big red">0 contact</div><h3>in Phases 1 and 2</h3><p>The robot only looks and measures until the arms have been proven.</p></div>
+    </div>
+  </div>
+  <span class="num"></span>
+</section>
+
+<!-- Day -->
+<section class="slide" id="s11">
   <h2>A day in the polyhouse, round the clock</h2>
   <div class="fig" id="day"></div>
   <p class="note">Cutting work runs in the drier daytime window. Pruning in high night humidity invites fungal disease, so the night belongs to sensing.</p>
-  <span class="num">8 / 10</span>
+  <span class="num"></span>
 </section>
 
-<!-- 9 -->
-<section class="slide" id="s9">
-  <h2>What you gain, phase by phase</h2>
+<!-- Roadmap -->
+<section class="slide" id="s12">
+  <h2>Three phases: learn the crop, sharpen the AI, then add hands</h2>
+  <div class="fig" id="road"></div>
   <div class="grid g3">
-    <div class="card phase"><span class="tag">Phase 1 · sensing</span><h3>See everything</h3><dl>
-      <dt>Disease found earlier</dt><dd>3–10 days sooner than today</dd>
-      <dt>Plants imaged</dt><dd>≥95% coverage, every plant on file</dd>
-      <dt>Work released</dt><dd>Scouting and record-keeping</dd></dl></div>
-    <div class="card phase p2"><span class="tag">Phase 2 · pruning</span><h3>Do the routine work</h3><dl>
-      <dt>De-leafing success</dt><dd>80–92% per attempt, &lt;2% damage</dd>
-      <dt>Marketable yield</dt><dd>+1–3%, 2–5% fewer grade-outs</dd>
-      <dt>Work released</dt><dd>De-leafing and side-shoot pruning</dd></dl></div>
-    <div class="card phase p3"><span class="tag">Phase 3 · harvest</span><h3>Pick at the right time</h3><dl>
-      <dt>Harvest success</dt><dd>60–85% per attempt</dd>
-      <dt>Yield uplift</dt><dd>+2–6% cumulative</dd>
-      <dt>Mis-timed picks</dt><dd>10–25% fewer</dd></dl></div>
+    <div class="card phase"><span class="tag">Phase 1 · see and learn</span><h3>Robot captures data, AI starts training</h3><ul>
+      <li>Robot drives the farm and records every plant</li>
+      <li>Bay sensors installed, plant records begin</li>
+      <li>Agronomists label images and set their rules</li>
+      <li>First models for growth, health and ripeness</li></ul>
+      <dl><dt>Targets</dt><dd>≥95% of plants imaged · disease flagged 3–10 days earlier</dd></dl></div>
+    <div class="card phase p2"><span class="tag">Phase 2 · sharper AI</span><h3>More data, better accuracy, bigger reach</h3><ul>
+      <li>Models retrained on your own crop and seasons</li>
+      <li>Fewer false alarms, earlier warnings, growth and yield forecasts</li>
+      <li>Climate and feed advice your team approves</li>
+      <li>One agronomist oversees 100+ acres from a phone</li></ul>
+      <dl><dt>Why that is possible</dt><dd>The AI checks every plant; the agronomist reviews only what it flags</dd></dl></div>
+    <div class="card phase p3"><span class="tag">Phase 3 · hands</span><h3>Arms and the remaining attachments</h3><ul>
+      <li>De-leafing and pruning, then selective harvest</li>
+      <li>Leaf-clip and stem measurement, spot spray, lab sampling</li>
+      <li>Tools sterilised between plants</li>
+      <li>Each task goes live only after it proves safe</li></ul>
+      <dl><dt>Targets</dt><dd>De-leaf 80–92% per attempt · harvest 60–85% per attempt · yield +2–6% vs control bays</dd></dl></div>
   </div>
-  <div class="grid g4">
-    <div class="card"><h3>Consistent quality</h3><p>Same standard on every plant, every shift.</p></div>
-    <div class="card"><h3>Less chemical</h3><p>Spot treatment where it is needed, and no worker exposure.</p></div>
-    <div class="card"><h3>Peak-week capacity</h3><p>Work continues when labour is short.</p></div>
-    <div class="card"><h3>Decisions with evidence</h3><p>Every setpoint change is tied to plant results.</p></div>
-  </div>
-  <p class="note">Targets, not guarantees: each one is measured against control bays during the pilot.</p>
-  <span class="num">9 / 10</span>
+  <p class="note">Targets, not guarantees: each one is measured against control bays. On very large farms the 100+ acre reach uses more robots or longer visit cycles.</p>
+  <span class="num"></span>
 </section>
 
-<!-- 10 -->
-<section class="slide green" id="s10">
+<!-- Pilot -->
+<section class="slide green" id="s13">
   <h2>Start with one polyhouse</h2>
   <p class="lead">A pilot on one house of 2,000–5,000 m², with robot-managed and grower-managed bays side by side, so the results speak for themselves.</p>
   <div class="steps" style="color:var(--ink)">
     <div><b>1. Visit</b>Site survey, crop and workflow mapping, baseline records.</div>
-    <div><b>2. Sense</b>Install sensors, robot starts scouting and building the plant record.</div>
+    <div><b>2. Sense</b>Install sensors; the robot starts recording every plant.</div>
     <div><b>3. Teach</b>Your agronomists label, set rules and review recommendations.</div>
-    <div><b>4. Prove</b>Compare against control bays, then scale to pruning and harvest.</div>
+    <div><b>4. Prove</b>Compare against control bays, then add arms and attachments.</div>
   </div>
   <div class="grid g2">
-    <div><h3 style="margin-bottom:10px">What we need from you</h3><ul class="ticks"><li>Access to one pilot house and its records</li><li>A few hours a week of agronomist time</li><li>A farm manager and a site contact</li><li>A pilot letter of intent</li></ul></div>
+    <div><h3 style="margin-bottom:10px">What we need from you</h3><ul class="ticks"><li>One pilot house, with past climate, spray and harvest records</li><li>4–8 hours a week of a senior agronomist</li><li>A control bay kept on your normal practice</li><li>A farm manager and a site contact</li><li>A pilot letter of intent</li></ul></div>
     <div><h3 style="margin-bottom:10px">What you get</h3><ul class="ticks"><li>A robot working in your farm, not a demo</li><li>A plant-by-plant record of your crop</li><li>An AI that farms the way your team does</li><li>Clear, measured results before any scale-up</li></ul></div>
   </div>
-  <span class="num">10 / 10</span>
+  <span class="num"></span>
 </section>
 
 <script>
 {
 const $=id=>document.getElementById(id);
-const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const slides=[...document.querySelectorAll('.slide')];
+slides.forEach((s,i)=>{const n=s.querySelector('.num');if(n)n.textContent=`${i+1} / ${slides.length}`});
 
 /* hero: polyhouse rows with robot */
 $('hero').innerHTML=`<svg viewBox="0 0 520 380" role="img" aria-label="Robot driving between rows of tomato plants inside a polyhouse">
@@ -248,18 +327,17 @@ ${[0,1,2,3,4].map(i=>{const t=i/4,y=230+t*120,s=.5+t*.7,xl=190-t*150,xr=330+t*15
 <circle cx="20" cy="46" r="15" fill="#10231a"/><circle cx="20" cy="46" r="6" fill="#7d8a82"/>
 <circle cx="90" cy="46" r="15" fill="#10231a"/><circle cx="90" cy="46" r="6" fill="#7d8a82"/>
 </g>
-<path d="M260 195 L210 300 L300 300Z" fill="#f2b632" opacity=".12"/>
 </svg>`;
 
 /* labelled robot */
-const ink=css('--ink')||'#10231a';
-$('robot').innerHTML=`<svg viewBox="0 0 520 440" role="img" aria-label="Labelled drawing of the robot">
-<rect x="0" y="400" width="520" height="40" fill="var(--leafl)"/>
+$('robot').innerHTML=`<svg viewBox="0 0 586 440" role="img" aria-label="Labelled drawing of the robot">
+<rect x="0" y="400" width="586" height="40" fill="var(--leafl)"/>
 <rect x="215" y="40" width="16" height="300" fill="var(--line)"/>
 ${[60,140,220].map(y=>`<rect x="198" y="${y}" width="50" height="22" rx="5" fill="var(--ink)"/><circle cx="223" cy="${y+11}" r="6" fill="var(--sun)"/>`).join('')}
-<path d="M240 230 L300 190 L345 215" fill="none" stroke="var(--leaf)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
-<path d="M345 215 l18 -6 m-18 6 l14 14" stroke="var(--tom)" stroke-width="6" stroke-linecap="round"/>
-<path d="M210 280 L150 250 L120 275" fill="none" stroke="var(--leaf)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M240 230 L300 190 L345 215" fill="none" stroke="var(--tom)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
+<circle cx="345" cy="215" r="7" fill="none" stroke="var(--tom)" stroke-width="3"/>
+<circle cx="120" cy="275" r="7" fill="none" stroke="var(--tom)" stroke-width="3"/>
+<path d="M210 280 L150 250 L120 275" fill="none" stroke="var(--tom)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6"/>
 <rect x="110" y="320" width="230" height="58" rx="12" fill="var(--leaf)"/>
 <rect x="125" y="332" width="60" height="34" rx="5" fill="var(--bg)" opacity=".85"/>
 ${[0,1,2,3].map(i=>`<rect x="${132+i*13}" y="338" width="8" height="22" rx="2" fill="var(--sun)"/>`).join('')}
@@ -268,24 +346,50 @@ ${[0,1,2,3].map(i=>`<rect x="${132+i*13}" y="338" width="8" height="22" rx="2" f
 <circle cx="300" cy="392" r="26" fill="var(--ink)"/><circle cx="300" cy="392" r="10" fill="var(--sun)"/>
 <g font-size="15" fill="var(--ink)" font-weight="600" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">
 <text x="262" y="56">Camera mast, full plant height</text>
-<text x="372" y="210">Tool arm</text><text x="372" y="228" font-weight="400" fill="var(--mute)">harvest, prune, measure</text>
-<text x="8" y="244">Assist arm</text>
-<text x="8" y="318">Tool rack</text><text x="8" y="336" font-weight="400" fill="var(--mute)">self-cleaning tools</text>
+<text x="372" y="210">Tool arm (Phase 3)</text><text x="372" y="228" font-weight="400" fill="var(--mute)">harvest, prune, measure</text>
+<text x="8" y="244">Assist arm (Phase 3)</text>
+<text x="8" y="296">Tool rack</text><text x="8" y="314" font-weight="400" fill="var(--mute)">self-cleaning tools</text>
 <text x="372" y="350">Battery, low and heavy</text>
 <text x="372" y="392">4 electric wheels</text><text x="372" y="410" font-weight="400" fill="var(--mute)">sand, sheet, gravel</text>
 <text x="8" y="425" font-weight="400" fill="var(--mute)">Steadying legs</text>
 </g>
-<line x1="78" y1="312" x2="128" y2="340" stroke="var(--mute)"/>
+<line x1="148" y1="300" x2="158" y2="330" stroke="var(--mute)"/>
 <line x1="365" y1="346" x2="340" y2="346" stroke="var(--mute)"/>
 <line x1="368" y1="388" x2="328" y2="390" stroke="var(--mute)"/>
 </svg>`;
 
+/* measured plant */
+$('plant').innerHTML=`<svg viewBox="0 0 360 520" role="img" aria-label="Tomato plant with the measurements the robot takes">
+<rect x="0" y="470" width="360" height="50" fill="var(--leafl)"/>
+<rect x="120" y="455" width="90" height="30" rx="4" fill="#8a6a45"/>
+<path d="M165 460 C160 360 175 260 166 150 C162 100 170 60 168 30" fill="none" stroke="#2c6b45" stroke-width="9" stroke-linecap="round"/>
+${[[120,-1],[175,1],[230,-1],[285,1],[340,-1],[395,1]].map(([y,d])=>`<path d="M167 ${y} q ${d*45} -22 ${d*85} -8 q ${-d*40} 26 ${-d*85} 8z" fill="#3f9a5e"/>`).join('')}
+<path d="M167 300 q -30 10 -38 30" stroke="#2c6b45" stroke-width="3" fill="none"/>
+<circle cx="126" cy="338" r="13" fill="#d93a26"/><circle cx="142" cy="350" r="12" fill="#e8662a"/><circle cx="118" cy="358" r="11" fill="#7fbf5a"/>
+<circle cx="170" cy="40" r="7" fill="#f2b632"/>
+<line x1="315" y1="30" x2="315" y2="460" stroke="var(--tom)" stroke-width="2" stroke-dasharray="4 4"/>
+<path d="M309 36 L315 26 L321 36 M309 454 L315 464 L321 454" stroke="var(--tom)" stroke-width="2" fill="none"/>
+<g font-size="14" fill="var(--ink)" font-weight="600" style="paint-order:stroke;stroke:var(--bg);stroke-width:4px">
+<text x="232" y="250" transform="rotate(-90 350 250)">Head growth per week</text>
+<text x="182" y="44">Growing head</text>
+<text x="8" y="86">Leaf size</text><text x="8" y="102" font-weight="400" fill="var(--mute)">and chlorophyll</text>
+<text x="224" y="166">Leaf temperature</text>
+<text x="182" y="96">Stem thickness</text>
+<text x="8" y="392">Fruit count</text><text x="8" y="408" font-weight="400" fill="var(--mute)">and ripeness</text>
+<text x="224" y="276">Disease signs</text>
+<text x="216" y="482">Root zone</text>
+</g>
+<line x1="114" y1="100" x2="134" y2="120" stroke="var(--mute)"/>
+<line x1="222" y1="162" x2="215" y2="172" stroke="var(--mute)"/>
+<line x1="180" y1="92" x2="170" y2="98" stroke="var(--mute)"/>
+</svg>`;
+
 /* loop diagram */
 const loop=[
- ['Sense','Robot cameras and tools, plus bay sensors: photos, leaf temperature, stem thickness, height, climate, growing medium','var(--leaf)'],
+ ['Sense','Robot cameras plus bay sensors: photos, leaf size, chlorophyll index, leaf temperature, stem thickness, growth, climate, root zone','var(--leaf)'],
  ['Understand','AI reads every image and reading and updates each plant\'s living record: growth, health, ripeness','var(--leaf)'],
  ['Decide','Farm Brain applies your agronomists\' rules and history, then ranks what matters most right now','var(--sun)'],
- ['Act','Robot prunes, picks, samples or spot-treats; staff get clear tasks; climate changes go for approval','var(--tom)'],
+ ['Act','Staff get clear tasks; the robot samples, prunes or picks (Phase 3); climate changes go for approval','var(--tom)'],
  ['Learn','Results and agronomist feedback retrain the models, so the next decision is better','var(--leaf)']];
 const drawLoop=()=>{const el=$('loop'),W=el.clientWidth||900,narrow=W<760;
  if(narrow){el.innerHTML=loop.map((s,i)=>`<div class="card" style="border-left:6px solid ${s[2]};margin-bottom:10px"><h3>${i+1}. ${s[0]}</h3><p>${s[1]}</p></div>`).join('')+`<p class="note">…and back to step 1, every day.</p>`;return}
@@ -302,17 +406,17 @@ const drawLoop=()=>{const el=$('loop'),W=el.clientWidth||900,narrow=W<760;
 const ro1=new ResizeObserver(drawLoop);ro1.observe($('loop'));
 
 /* event timeline */
-const ev=[['02:00','Spots mottled leaves on one plant'],['02:01','Marks it suspect, re-routes to avoid it'],['02:05','Sterilises tools, takes a leaf sample'],['02:10','Checks neighbours, flags the zone'],['07:00','Agronomist gets photos and a plan'],['Same day','Lab test confirms or clears it'],['After','Quarantine or release; the AI learns']];
+const ev=[['02:00','Spots mottled leaves on one plant'],['02:01','Marks it suspect, re-routes to avoid it'],['02:05','Logs photos; takes a leaf sample (Phase 3)'],['02:10','Checks neighbours, flags the zone'],['07:00','Agronomist gets photos and a plan'],['Within days','Lab test confirms or clears it'],['After','Quarantine or release; the AI learns']];
 const drawEv=()=>{const el=$('event'),W=el.clientWidth||900;
  if(W<700){el.innerHTML=ev.map((e,i)=>`<div style="display:grid;grid-template-columns:5.5em 1fr;gap:12px;padding:8px 0;border-bottom:1px solid var(--line)"><b style="color:${i<4?'var(--tom)':'var(--leaf)'};white-space:nowrap">${e[0]}</b><span>${e[1]}</span></div>`).join('');return}
- const H=150,step=(W-40)/(ev.length-1);
- el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Suspected virus plant response timeline">
- <line x1="20" y1="40" x2="${W-20}" y2="40" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>
- <line x1="20" y1="40" x2="${20+step*3}" y2="40" stroke="var(--tom)" stroke-width="6" stroke-linecap="round"/>
- ${ev.map((e,i)=>{const x=20+i*step,c=i<4?'var(--tom)':'var(--leaf)';return `<circle cx="${x}" cy="40" r="11" fill="var(--bg)" stroke="${c}" stroke-width="5"/>
+ const H=150,step=W/ev.length,x0=step/2;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Suspected disease plant response timeline">
+ <line x1="${x0}" y1="40" x2="${W-x0}" y2="40" stroke="var(--line)" stroke-width="6" stroke-linecap="round"/>
+ <line x1="${x0}" y1="40" x2="${x0+step*3}" y2="40" stroke="var(--tom)" stroke-width="6" stroke-linecap="round"/>
+ ${ev.map((e,i)=>{const x=x0+i*step,c=i<4?'var(--tom)':'var(--leaf)';return `<circle cx="${x}" cy="40" r="11" fill="var(--bg)" stroke="${c}" stroke-width="5"/>
  <text x="${x}" y="16" text-anchor="middle" font-weight="700" font-size="14" fill="${c}">${e[0]}</text>
  <foreignObject x="${x-step/2+4}" y="60" width="${step-8}" height="90"><div xmlns="http://www.w3.org/1999/xhtml" style="font:14px/1.35 Inter,sans-serif;color:var(--ink);text-align:center">${e[1]}</div></foreignObject>`}).join('')}
- <text x="${20+step*1.5}" y="${H-2}" text-anchor="middle" font-size="13" fill="var(--mute)">by the robot, automatically</text></svg>`};
+ <text x="${x0+step*1.5}" y="${H-2}" text-anchor="middle" font-size="13" fill="var(--mute)">by the robot, automatically</text></svg>`};
 const ro2=new ResizeObserver(drawEv);ro2.observe($('event'));
 
 /* autonomy ladder */
@@ -320,27 +424,39 @@ const lv=[['Advise','AI suggests, people decide',30],['Approve to act','Robot ac
 $('ladder').innerHTML=`<div style="display:grid;gap:12px">${lv.map((l,i)=>`<div style="display:grid;gap:6px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap"><b>Level ${i}: ${l[0]}</b><span class="note">${l[1]}</span></div><div style="height:16px;border-radius:8px;background:var(--leafl)"><div style="height:100%;width:${l[2]}%;border-radius:8px;background:${i===3?'var(--tom)':'var(--leaf)'};opacity:${.55+i*.15}"></div></div></div>`).join('')}<p class="note">Each task moves up a level only when the pilot shows it is reliable. Chemical and climate actions always need a person's approval.</p></div>`;
 
 /* day ring */
-const blocks=[[20,30,'Night scouting: imaging every row','var(--leaf)'],[30,32,'Dawn','var(--sun)'],[6,8,'Morning report to agronomists','var(--sun)'],[8,10,'Wait for leaves to dry','var(--line)'],[10,17,'Pruning, de-leafing, harvest','var(--tom)'],[17,20,'Charging, tool cleaning, evening checks','var(--mute)']];
-const drawDay=()=>{const el=$('day'),W=el.clientWidth||900,narrow=W<700,H=narrow?300:300;
+const drawDay=()=>{const el=$('day'),W=el.clientWidth||900,narrow=W<700,H=300;
  const cx=narrow?W/2:170,cy=150,R=120,r=78;
- const arc=(a0,a1)=>{const f=h=>((h%24)/24)*2*Math.PI-Math.PI/2;const p=(rad,h)=>[cx+rad*Math.cos(f(h)),cy+rad*Math.sin(f(h))];const [x0,y0]=p(R,a0),[x1,y1]=p(R,a1),[x2,y2]=p(r,a1),[x3,y3]=p(r,a0);const lg=(a1-a0)>12?1:0;return `M${x0} ${y0} A${R} ${R} 0 ${lg} 1 ${x1} ${y1} L${x2} ${y2} A${r} ${r} 0 ${lg} 0 ${x3} ${y3}Z`};
- const legend=[['22:00 – 06:00','Night scouting: images and measures every row','var(--leaf)'],['06:00 – 08:00','Dawn imaging and morning report','var(--sun)'],['08:00 – 10:00','Waits for leaves to dry','var(--mute)'],['10:00 – 17:00','Pruning, de-leafing, harvest, sampling','var(--tom)'],['17:00 – 22:00','Charging, tool cleaning, evening checks','var(--mute)'],['Any time','Alerts interrupt the plan','var(--ink)']];
+ const f=h=>((h%24)/24)*2*Math.PI-Math.PI/2;
+ const arc=(a0,a1)=>{const p=(rad,h)=>[cx+rad*Math.cos(f(h)),cy+rad*Math.sin(f(h))];const [x0,y0]=p(R,a0),[x1,y1]=p(R,a1),[x2,y2]=p(r,a1),[x3,y3]=p(r,a0);const lg=(a1-a0)>12?1:0;return `M${x0} ${y0} A${R} ${R} 0 ${lg} 1 ${x1} ${y1} L${x2} ${y2} A${r} ${r} 0 ${lg} 0 ${x3} ${y3}Z`};
+ const legend=[['22:00 – 06:00','Night scouting: imaging every row, nightly up to 1 ha, on a rotation for bigger farms','var(--leaf)'],['06:00 – 08:00','Dawn imaging and morning report','var(--sun)'],['08:00 – 10:00','Waits for leaves to dry','var(--line)'],['10:00 – 17:00','Pruning, de-leafing, harvest (Phase 3); detail imaging before that','var(--tom)'],['17:00 – 22:00','Charging, tool cleaning, evening checks','var(--mute)'],['Any time','Alerts interrupt the plan','var(--ink)']];
  const segs=[[22,30,'var(--leaf)'],[6,8,'var(--sun)'],[8,10,'var(--line)'],[10,17,'var(--tom)'],[17,22,'var(--mute)']];
  const ring=`<svg viewBox="0 0 ${narrow?W:340} ${H}" style="max-width:${narrow?W:340}px" role="img" aria-label="24 hour schedule"><g>${segs.map(s=>`<path d="${arc(s[0],s[1])}" fill="${s[2]}" stroke="var(--bg)" stroke-width="3"/>`).join('')}</g>
- ${[0,6,12,18].map(h=>{const a=h/24*2*Math.PI-Math.PI/2;return `<text x="${cx+(R+16)*Math.cos(a)}" y="${cy+(R+16)*Math.sin(a)+5}" text-anchor="middle" font-size="13" fill="var(--mute)">${String(h).padStart(2,'0')}:00</text>`}).join('')}
+ ${[0,6,12,18].map(h=>{const a=f(h);return `<text x="${cx+(R+16)*Math.cos(a)}" y="${cy+(R+16)*Math.sin(a)+5}" text-anchor="middle" font-size="13" fill="var(--mute)">${String(h).padStart(2,'0')}:00</text>`}).join('')}
  <text x="${cx}" y="${cy-4}" text-anchor="middle" font-family="Archivo" font-weight="800" font-size="30" fill="var(--ink)">24 h</text><text x="${cx}" y="${cy+18}" text-anchor="middle" font-size="13" fill="var(--mute)">no shift limits</text></svg>`;
  el.innerHTML=`<div style="display:grid;grid-template-columns:${narrow?'1fr':'340px minmax(0,1fr)'};gap:28px;align-items:center">${ring}<div style="display:grid;gap:12px">${legend.map(l=>`<div style="display:grid;grid-template-columns:16px max-content minmax(0,1fr);gap:12px;align-items:center"><span style="width:16px;height:16px;border-radius:4px;background:${l[2]}"></span><b style="white-space:nowrap">${l[0]}</b><span>${l[1]}</span></div>`).join('')}</div></div>`};
 const ro3=new ResizeObserver(drawDay);ro3.observe($('day'));
 
+/* roadmap: phases with rising AI accuracy */
+const drawRoad=()=>{const el=$('road'),W=el.clientWidth||900,H=W<700?150:192,m=16,cw=(W-2*m)/3;
+ const ph=[['Phase 1','Robot collects data · AI starts learning','var(--leaf)'],['Phase 2','More data · higher accuracy · 100+ acres per agronomist','var(--sun)'],['Phase 3','Arms and attachments do the work','var(--tom)']];
+ const pts=[[m,H-30],[m+cw*.5,H-44],[m+cw,H-62],[m+cw*1.5,H-86],[m+cw*2,H-104],[m+cw*2.5,H-116],[W-m,H-124]];
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Three phases with AI accuracy rising over time">
+ ${ph.map((p,i)=>`<rect x="${m+i*cw+2}" y="${H-24}" width="${cw-4}" height="20" rx="6" fill="${p[2]}"/>
+ <text x="${m+i*cw+12}" y="${H-9}" font-size="13" font-weight="700" fill="#fff">${p[0]}</text>
+ ${W>=700?`<foreignObject x="${m+i*cw+8}" y="0" width="${cw-18}" height="54"><div xmlns="http://www.w3.org/1999/xhtml" style="font:13px/1.3 Inter,sans-serif;color:var(--mute)">${p[1]}</div></foreignObject>`:''}`).join('')}
+ <polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--leaf)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+ <circle cx="${W-m}" cy="${H-124}" r="6" fill="var(--leaf)"/>
+ <text x="${W-m-10}" y="${H-134}" text-anchor="end" font-size="14" font-weight="700" fill="var(--ink)" style="paint-order:stroke;stroke:var(--bg);stroke-width:5px">AI accuracy grows with every season of your data</text></svg>`};
+const ro4=new ResizeObserver(drawRoad);ro4.observe($('road'));
+
 /* side nav */
-const slides=[...document.querySelectorAll('.slide')];
-$('nav').innerHTML=slides.map(s=>`<a href="#${s.id}" aria-label="Slide ${s.id.slice(1)}"></a>`).join('');
+$('nav').innerHTML=slides.map((s,i)=>`<a href="#${s.id}" aria-label="Slide ${i+1}"></a>`).join('');
 const dots=[...$('nav').children];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){dots.forEach(d=>d.classList.toggle('on',d.getAttribute('href')==='#'+e.target.id))}}),{threshold:.55});
 slides.forEach(s=>io.observe(s));
 document.addEventListener('keydown',e=>{const i=slides.findIndex(s=>s.getBoundingClientRect().top>-50);const cur=Math.max(0,i);
- if(['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key)){e.preventDefault();(slides[cur+ (slides[cur].getBoundingClientRect().top<50?1:0)]||slides[cur]).scrollIntoView()}
- if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();(slides[Math.max(0,cur-1)]).scrollIntoView()}});
+ if(['ArrowDown','PageDown',' ','ArrowRight'].includes(e.key)){e.preventDefault();(slides[cur+(slides[cur].getBoundingClientRect().top<50?1:0)]||slides[cur]).scrollIntoView()}
+ if(['ArrowUp','PageUp','ArrowLeft'].includes(e.key)){e.preventDefault();slides[Math.max(0,cur-1)].scrollIntoView()}});
 }
 </script>
 </body>
